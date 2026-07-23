@@ -81,7 +81,7 @@ disable_proxy() {
 # in ~/.gitconfig so `gh` and `git` always agree on identity.
 #
 # Mapping (keep in sync with ~/.gitconfig includeIf blocks):
-#   ~/code/my-projects/**              → adamma1024 (personal projects)
+#   ~/code/my-projects/**, ~/.dotfiles → adamma1024 (personal)
 #   ~/code/work/sekai/**               → adamma2048 (Sekai work)
 #   ~/code/work/workforce_platform/**  → adamma4096 (Workforce work)
 #   everywhere else                    → whatever was last active
@@ -89,6 +89,7 @@ function gh() {
     local target=""
     case "$PWD/" in
         "$HOME/code/my-projects/"*)             target="adamma1024" ;;
+        "$HOME/.dotfiles/"*)                    target="adamma1024" ;;
         "$HOME/code/work/sekai/"*)              target="adamma2048" ;;
         "$HOME/code/work/workforce_platform/"*) target="adamma4096" ;;
     esac

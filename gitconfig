@@ -28,3 +28,5 @@
 	path = /Users/malin/.gitconfig-adamma4096
 [includeif "gitdir:/Users/malin/code/my-projects/"]
 	path = /Users/malin/.gitconfig-adamma1024
+[includeIf "gitdir:~/.dotfiles/"]
+	path = ~/.gitconfig-adamma1024
