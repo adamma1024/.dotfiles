@@ -1,25 +1,30 @@
 [user]
-	name = Adam Ma
-	email = adamma2048@gmail.com
+	name = adamma4096
+	email = 285841872+adamma4096@users.noreply.github.com
 [pull]
 	rebase = true
 [gc]
 	auto = 200
-[credential]
-	helper = /usr/local/share/gcm-core/git-credential-manager
-	azreposCredentialType = oauth
-[credential "https://dev.azure.com"]
-	useHttpPath = true
-[credential "azrepos:org/msdata"]
-	azureAuthority = https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47
-	username = adamma@microsoft.com
 [core]
 	editor = nvim
-[credential "azrepos:org/powerbi"]
-	azureAuthority = https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47
-	username = adamma@microsoft.com
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+; Per-directory overlays. Anything under ~/code/work/sekai/ uses the
+; adamma2048 identity + gh-issued token; everything else uses the
+; defaults defined above. Trailing slash is required.
+[includeIf "gitdir:~/code/work/sekai/"]
+	path = ~/.gitconfig-sekai
+[includeIf "gitdir:/Users/malin/code/work/workforce_platform/"]
+	path = /Users/malin/.gitconfig-adamma4096
+[includeif "gitdir:/Users/malin/code/my-projects/"]
+	path = /Users/malin/.gitconfig-adamma1024
