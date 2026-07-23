@@ -1,65 +1,53 @@
 # .dotfiles
 
-All dot files in one repo, base on 👉[dotbot](https://github.com/anishathalye/dotbot)
+All dotfiles in one repo, linked by [dotbot](https://github.com/anishathalye/dotbot).
 
-## Usage
+## macOS
 
-### MacOS
->
-> 🎉 Only one line command, solve all dot files!
+One line on a fresh machine (installs Homebrew if needed, refuses to run under Rosetta, clones this repo, restores the Brewfile, links everything):
 
-#### install
 ```bash
-  /bin/bash -c "$(curl -fsSL /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/adamma1024/.dotfiles/master/install-mac.sh)"
 ```
 
-#### backup
+Re-running is safe — it never deletes an existing `~/.dotfiles`.
 
-```sh 
-sh ./mac/backup-mac.sh
+**Backup** (refresh the root `Brewfile` from what's installed, then commit):
+
+```bash
+./mac/backup-mac.sh
 ```
 
+## Ubuntu
 
+Clone to `~/.dotfiles` first, then:
+
+```bash
+./install-ubuntu.sh
 ```
 
-### Windows
-
-⚠️P Please install the pwsh v7+ first.
-
-```
-pwsh ./install-win.ps1
-```
-
-### Claude Code
-
-Configuration files for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) are stored in `.claude/` and symlinked to `~/.claude/`:
-
-- `commands/` - Custom slash commands
-- `hooks/` - Event hooks for tool calls
-- `skills/` - Skill definitions for specialized tasks
-- `settings.json` - Claude Code settings
-- `settings.md` - Settings documentation
-- `CLAUDE.md` - Global instructions for Claude
-
-### iTerm profile
-
-Import the iTerm's profile from the `./iterm/ML Theme.json`
-Also, I am using the [Dracula](https://draculatheme.com/) theme, since I love the awesome concept of Dracula.
-> Dracula can't live in the sunlight.
-But, it seems that they'll provide the light theme soon, Lmao 😂
-
-# TODOs
+**Backup** manually-installed apt packages: `./linux_ubuntu/backup-apt.sh`
 
 ## Windows
 
-1. Map gitconfig
-2. Drill down why did the symbolic link not work
+Requires pwsh v7+:
 
-## MacOS
+```powershell
+pwsh ./install-win.ps1
+```
 
-1. Add installing steps for Homebrow, iterms, zsh, neovim, nerd font, starship
-2. ln more configurations
+## Layout
 
-# Friend Links
+| Path | Purpose |
+| --- | --- |
+| `install` | dotbot runner — creates all symlinks from `install.conf.yaml` |
+| `zshrc` / `zprofile` | shell config (`zprofile` = brew shellenv, `zshrc` = everything else) |
+| `gitconfig` | git config with per-directory identity overlays (includeIf) |
+| `Brewfile` | canonical package list for macOS (root of repo) |
+| `.claude/` | Claude Code global config — `CLAUDE.md`, `commands/`, `hooks/`, `skills/` symlinked into `~/.claude/` (`settings.json` stays machine-local) |
+| `nvim/`, `.wezterm.lua`, `.tmux.conf`, `vimrc` | editor + terminal config |
+| `mac/`, `linux_ubuntu/`, `dotfiles-for-windows/` | per-OS bootstrap + backup helpers |
+
+## Credits
 
 Inspired by [Teacher Tang](https://github.com/logTXT) 😘

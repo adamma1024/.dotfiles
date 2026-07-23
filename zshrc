@@ -37,11 +37,18 @@ alias g++="g++ -std=c++17 -DLOCAL"
 
 # ─── PATH ───────────────────────────────────────────────────────────────
 # brew shellenv comes from ~/.zprofile (login shells) before this runs.
-# Priority (first wins): fvm Flutter → Antigravity → user bins → pnpm →
+# Priority (first wins): pnpm → fvm Flutter → Antigravity → user bins →
 # brew/system → appended tool SDKs.
-export PNPM_HOME="$HOME/Library/pnpm"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$HOME/fvm/default/bin:$HOME/.antigravity-ide/antigravity-ide/bin:$HOME/.antigravity/antigravity/bin:$HOME/.local/bin:$PNPM_HOME:$PATH:$HOME/.maestro/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
+export PATH="$HOME/fvm/default/bin:$HOME/.antigravity-ide/antigravity-ide/bin:$HOME/.antigravity/antigravity/bin:$HOME/.local/bin:$PATH:$HOME/.maestro/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
+
+# pnpm
+export PNPM_HOME="/Users/malin/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
 
 # ─── toolchains ─────────────────────────────────────────────────────────
 # keg-only brew JDK isn't registered with /usr/libexec/java_home

@@ -27,5 +27,11 @@
 
     ~/.wezterm.lua: .wezterm.lua
 
+    # Claude Code global config (settings.json stays machine-local on purpose)
+    ~/.claude/CLAUDE.md: .claude/CLAUDE.md
+    ~/.claude/commands: .claude/commands
+    ~/.claude/hooks: .claude/hooks
+    ~/.claude/skills: .claude/skills
+
 - shell:
     - [git submodule update --init --recursive, Installing submodules]

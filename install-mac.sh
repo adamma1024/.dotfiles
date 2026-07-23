@@ -1,15 +1,44 @@
-# Check if Homebrew is installed
-if ! command -v brew &>/dev/null; then
-	/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+#!/usr/bin/env bash
+# Bootstrap a Mac from this dotfiles repo. Idempotent: safe to re-run,
+# never deletes an existing ~/.dotfiles checkout.
+#
+#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/adamma1024/.dotfiles/master/install-mac.sh)"
+set -euo pipefail
+
+REPO="https://github.com/adamma1024/.dotfiles.git"
+DOTFILES="$HOME/.dotfiles"
+
+# Refuse to run under Rosetta 2 — everything would silently install x86_64
+# (Intel homebrew in /usr/local, translated shells, the whole mess).
+if [[ "$(sysctl -n sysctl.proc_translated 2>/dev/null || echo 0)" == "1" ]]; then
+  echo "error: this shell is running under Rosetta 2 (x86_64-translated)." >&2
+  echo "       Fix the terminal/multiplexer first, then re-run from a native arm64 shell." >&2
+  exit 1
 fi
 
-rm -rf ~/.dotfiles
-git clone https://github.com/adamma1024/.dotfiles.git ~/.dotfiles
+# Homebrew
+if ! command -v brew &>/dev/null; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+# Fresh installs aren't on PATH yet in this shell
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"   # Intel Macs only
+fi
 
-cd ~/.dotfiles
+# Clone (or reuse) the repo — never overwrite an existing checkout
+if [[ ! -d "$DOTFILES/.git" ]]; then
+  git clone "$REPO" "$DOTFILES"
+else
+  echo "==> $DOTFILES already exists, using it as-is"
+fi
+cd "$DOTFILES"
 
-# restore brew packages
-brew bundle --file=./mac/mac-backup-files/Brewfile
+# Packages (single canonical Brewfile at repo root; refresh with mac/backup-mac.sh)
+brew bundle --file=Brewfile
 
-# Create Symbolic links
+# Symlink everything via dotbot
 ./install
+
+echo "==> Done. Open a new terminal (or: exec zsh -l)"
