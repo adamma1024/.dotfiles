@@ -35,3 +35,4 @@
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
+    - [bash -c '[ ! -x ~/code/skills/link.sh ] || ~/code/skills/link.sh', Linking agent skills from ~/code/skills]

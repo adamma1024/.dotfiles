@@ -2,3 +2,8 @@
 *-lock.json
 .env
 .claude/settings.json
+
+# Agent skills live in the private repo adamma1024/skills (~/code/skills); its link.sh puts
+# per-skill symlinks here. Keep them, and any skill content, out of this public repo.
+.claude/skills/*
+!.claude/skills/README.md
