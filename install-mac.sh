@@ -38,6 +38,19 @@ cd "$DOTFILES"
 # Packages (single canonical Brewfile at repo root; refresh with mac/backup-mac.sh)
 brew bundle --file=Brewfile
 
+# Private agent skills (adamma1024/skills), shared by Claude Code, Codex and Cursor.
+# ./install below runs its link.sh. Needs gh signed in as adamma1024; skipped otherwise.
+SKILLS="$HOME/code/skills"
+if [[ ! -d "$SKILLS/.git" ]]; then
+  if command -v gh &>/dev/null && gh auth token --user adamma1024 &>/dev/null; then
+    mkdir -p "$HOME/code"
+    GH_TOKEN="$(gh auth token --user adamma1024)" gh repo clone adamma1024/skills "$SKILLS"
+  else
+    echo "==> Skipping private skills: sign in with 'gh auth login' as adamma1024, then run"
+    echo "    gh repo clone adamma1024/skills ~/code/skills && ~/code/skills/link.sh"
+  fi
+fi
+
 # Symlink everything via dotbot
 ./install
 

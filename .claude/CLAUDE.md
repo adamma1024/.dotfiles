@@ -48,7 +48,7 @@ React `useEffect` dependency arrays are a top source of bugs. Every variable fro
 - **Branch naming**: `ml/{description}` (e.g., `ml/fix-login`)
 - **Commit format**: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, etc.)
 - **PR titles**: Same as commit format
-- **Commit co-author**: Always include `Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>`
+- **Commit co-author**: Do NOT add `Co-Authored-By: Claude ...` trailers to commits. Do NOT add `🤖 Generated with [Claude Code]` footers to PR bodies or commit messages. Keep commits and PRs free of any Claude/AI attribution.
 - **Always stash before branching**: Run `git stash` before `git checkout -b` or `git checkout` if there are uncommitted changes. Linter hooks can revert changes during branch switches.
 
 ## Testing Philosophy
@@ -152,26 +152,73 @@ After loop exits, produce:
 3. Updated feature designs in ~/my_outside_mind/ if specs changed
 4. PR ready for review
 
-## Skill Activation
+## Skills
 
-Before implementing, check if skills apply:
+My own skills live once, in the private repo `adamma1024/skills` at `~/code/skills`, shared by Claude Code, Codex and Cursor. Create or edit a skill there, never inside `~/.claude/skills`, `~/.agents/skills` or `~/.codex/skills`: those hold only symlinks. After adding one, run `~/code/skills/link.sh`. Its README lists every skill.
+
+Before implementing, check if a skill applies:
+- Designing a feature, API or spec → `industry-standard-first`
 - Tests → `testing-patterns`
+- Debugging → `systematic-debugging`
+- UI → `react-ui-patterns`, `core-components`
 - Forms → `formik-patterns`
 - GraphQL → `graphql-schema`
-- Debugging → `systematic-debugging`
-- UI → `react-ui-patterns`
 - Supabase → `supabase`
-- Components → `shadcn-ui`
 
 ## External Context
 
 - **Long-term context storage**: `~/my_outside_mind/` — Obsidian vault with project notes, kanbans, dev tracker, journals. Check here for roadmaps, feature specs, and project decisions before asking the user.
-  - Project specs: `~/my_outside_mind/notes/projects/`
-  - Kanbans: `~/my_outside_mind/kanbans/`
-  - Dev tracker: `~/my_outside_mind/dev-tracker-2026.md`
+  - Read `~/my_outside_mind/index.yaml` and the vault's `CLAUDE.md` first: they map the folders (`10_Projects/`, `20_Areas/`, `30_Resources/`, `50_Journal/Daily/`, `99_System/`).
+  - Project specs: `~/my_outside_mind/10_Projects/<project>/`
+  - Kanbans: `~/my_outside_mind/20_Areas/Planning/Boards/`
+  - Dev tracker: `~/my_outside_mind/20_Areas/Career/Development/dev-tracker-2026.md`
 
 ## Tools
 
 - **File searching**: Use `rg` (ripgrep) instead of `grep`
 - **JSON processing**: Use `jq` for JSON parsing
 - **Package manager**: Check which one the project uses (npm/pnpm/yarn) before running install commands — default to pnpm for Adam's projects
+
+## Browsing
+
+Use my existing browser, not a fresh one. When a URL needs to be opened or
+driven:
+
+1. Reuse an already-open tab if one is on that URL — `mcp__Control_Chrome__list_tabs`,
+   then `switch_to_tab` / `reload_tab`.
+2. Otherwise open a new **tab** in my running Chrome: `mcp__Control_Chrome__open_url`.
+3. Only fall back to the in-app Browser pane (`mcp__Claude_Browser__*`) when
+   Chrome genuinely cannot do the job — driving a localhost dev server started
+   with `preview_start`, or when the Chrome extension is not connected. Say so
+   when you fall back.
+
+Never spawn a separate browser window or a second browser app for something a
+tab in the browser I already have open would handle.
+
+**Links you hand me.** Clicking a link in the Claude Code desktop app always
+opens the in-app Browser pane, and there is no setting that changes it
+(upstream issue anthropics/claude-code#81515, closed with no official reply).
+So when you deliver a link I will actually want to open — a PR to review, a
+ticket, a dashboard, a CI run — ALSO open it with
+`mcp__Control_Chrome__open_url` and say you did. One tab per delivered link;
+not for every URL you happen to mention in passing.
+
+## iPhone
+
+My real iPhone is operated through **iphone-use** (github.com/leeguooooo/iphone-use):
+the `iphone-use` MCP server (`phone_*` tools) plus the `iphone-use` skill. It is
+the default for anything on my physical iPhone: opening apps, reading the screen,
+tapping, typing, scrolling, screenshots, exporting on-phone data, running my app
+on the real device.
+
+1. Load the `iphone-use` skill first, then probe with `phone_status` before
+   driving. If `phone_*` tools are not loaded, `ToolSearch` "phone_" — and if the
+   daemon is down, run `iphone-use status` / `iphone-use doctor` in Bash.
+2. Do NOT use computer-use (iPhone Mirroring), Claude in Chrome, or anything
+   else for the physical phone while iphone-use works. If it is broken, say so
+   and ask before falling back.
+3. The iOS Simulator tool (`mcp__Claude_Code_iOS_Simulator__control`) stays the
+   tool for **simulators** only; iphone-use is for the real device.
+4. The daemon listens on 127.0.0.1 only and auto-update is off (installed that
+   way on purpose); upgrade with `iphone-use upgrade` when I ask.
+

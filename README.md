@@ -44,7 +44,7 @@ pwsh ./install-win.ps1
 | `zshrc` / `zprofile` | shell config (`zprofile` = brew shellenv, `zshrc` = everything else) |
 | `gitconfig` | git config with per-directory identity overlays (includeIf) |
 | `Brewfile` | canonical package list for macOS (root of repo) |
-| `.claude/` | Claude Code global config — `CLAUDE.md`, `commands/`, `hooks/`, `skills/` symlinked into `~/.claude/` (`settings.json` stays machine-local) |
+| `.claude/` | Claude Code global config — `CLAUDE.md`, `commands/`, `hooks/` symlinked into `~/.claude/` (`settings.json` stays machine-local and untracked). `skills/` holds only symlinks made by the private [skills](https://github.com/adamma1024/skills) repo's `link.sh` |
 | `nvim/`, `.wezterm.lua`, `.tmux.conf`, `vimrc` | editor + terminal config |
 | `mac/`, `linux_ubuntu/`, `dotfiles-for-windows/` | per-OS bootstrap + backup helpers |
 

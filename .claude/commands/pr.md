@@ -46,3 +46,23 @@ description: Create a well-structured Pull Request with conventional format. Use
 - Always include test plan
 - Never force push
 - Never push directly to main
+
+## Replying to a reviewer's feedback
+
+When addressing review comments on your own PR, fetch BOTH streams before
+claiming you've answered everything:
+
+```bash
+gh pr view <number> --comments                                       # top-level
+gh api repos/<owner>/<repo>/pulls/<number>/comments \
+  --jq '.[] | {id, path, line, in_reply_to: .in_reply_to_id, body}'  # INLINE
+```
+
+Inline (line-anchored) comments are **not** in `gh pr view --comments`.
+Missing them looks like you ignored the reviewer. Reply to each inline
+comment under its own thread so feedback stays anchored to the code:
+
+```bash
+gh api -X POST repos/<owner>/<repo>/pulls/<number>/comments/<id>/replies \
+  --field body="<reply>"
+```

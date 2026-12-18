@@ -67,4 +67,4 @@ After loop exits, produce:
 
 ## What to ship
 
-If no argument is provided, check ~/my_outside_mind/notes/projects/ for the active project's roadmap and find the next unbuilt feature. If an argument is provided, ship that: $ARGUMENTS
+If no argument is provided, check ~/my_outside_mind/10_Projects/ for the active project's roadmap and find the next unbuilt feature. If an argument is provided, ship that: $ARGUMENTS

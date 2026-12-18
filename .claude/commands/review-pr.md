@@ -9,11 +9,27 @@ Takes a PR number or URL as argument. If not provided, review the most recent PR
 
 ## Steps
 
-1. **Fetch PR details:**
+1. **Fetch PR details — both comment streams (this is a common miss):**
    ```bash
    gh pr view <number> --json title,body,additions,deletions,files,reviews
    gh pr diff <number>
+   # Top-level conversation comments (the bottom-of-PR thread):
    gh pr view <number> --comments
+   # INLINE review comments anchored to specific lines — different endpoint!
+   gh api repos/<owner>/<repo>/pulls/<number>/comments \
+     --jq '.[] | {id, user: .user.login, path, line, in_reply_to: .in_reply_to_id, body}'
+   ```
+
+   ⚠️ `gh pr view --comments` only shows top-level conversation. Inline
+   line-anchored review comments live at `/pulls/:n/comments` and are easy
+   to miss entirely. ALWAYS check both before claiming a review is fully
+   addressed, and before posting a "done" reply.
+
+   To reply to an inline comment (threads under the original instead of
+   sitting at the bottom):
+   ```bash
+   gh api -X POST repos/<owner>/<repo>/pulls/<number>/comments/<comment-id>/replies \
+     --field body="<reply markdown>"
    ```
 
 2. **Review checklist — check each item:**

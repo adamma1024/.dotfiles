@@ -5,7 +5,7 @@ description: Take a daily note in the Obsidian vault (~/my_outside_mind). Auto-t
 
 # /note — Smart Daily Note
 
-Capture thoughts into `~/my_outside_mind/journals/YYYY-MM-DD.md`. Works with the vault's Obsidian plugins natively.
+Capture thoughts into `~/my_outside_mind/50_Journal/Daily/YYYY-MM-DD.md`. Works with the vault's Obsidian plugins natively.
 
 ## Usage
 
@@ -22,20 +22,20 @@ Use these vault tools — don't reinvent what plugins already do:
 - **Tasks plugin**: `#task` global filter required on every task. Emoji format: `➕` created, `📅` due, `⏳` scheduled, `⏫🔼🔽` priority, `🔁` recurrence. Statuses: `[ ]` todo, `[x]` done, `[/]` in progress, `[-]` cancelled.
 - **Dataview**: inline metadata `[key:: value]` for queryable fields (e.g. `[project:: GradPass]`, `[met:: Person]`). Frontmatter `energy:` and `mood:` are queryable.
 - **Spaced Repetition**: tags `#flashcards` `#algorithm` `#english` trigger SR review. Card format: `Question :: Answer`. Cloze: `==answer==`.
-- **QuickAdd**: kanban capture appends to `kanbans/kanban.md` under `## TODO` as `- [ ] #task content`.
+- **QuickAdd**: kanban capture appends to `20_Areas/Planning/Boards/kanban.md` under `## TODO` as `- [ ] #task content`.
 - **Templater**: CLI-created files skip Templater — render all `<% %>` to actual values (dates, links).
-- **Calendar**: daily notes at `journals/YYYY-MM-DD.md` exactly. 250 words per dot.
-- **Daily planner template**: `templates/daily-planner.md` — use its section structure (Top 3, Task Inbox, Time Blocks, Fleeting Notes, Reflection, Navigation).
+- **Calendar**: daily notes at `50_Journal/Daily/YYYY-MM-DD.md` exactly. 250 words per dot.
+- **Daily planner template**: `99_System/Templates/daily-lite.md` — use its section structure (Top 3, Task Inbox, Time Blocks, Fleeting Notes, Reflection, Navigation).
 - **Obsidian-git**: auto-commits every 5min, auto-pushes every 10min. No manual commit needed.
 
 ## Method
 
 ### Step 1: Get or Create Today's Journal
 
-Path: `~/my_outside_mind/journals/YYYY-MM-DD.md`
+Path: `~/my_outside_mind/50_Journal/Daily/YYYY-MM-DD.md`
 
 - **Exists**: append to end (never overwrite)
-- **Doesn't exist**: render `templates/daily-planner.md` with real dates (not Templater syntax). Include Navigation links to yesterday/tomorrow as `[[YYYY-MM-DD]]`.
+- **Doesn't exist**: render `99_System/Templates/daily-lite.md` with real dates (not Templater syntax). Include Navigation links to yesterday/tomorrow as `[[YYYY-MM-DD]]`.
 
 ### Step 2: Auto-Tag (Existing First)
 
@@ -60,7 +60,7 @@ Convert actionable items to Tasks plugin format:
 
 ### Step 4: Double-Link Existing Notes
 
-Glob `notes/`, `kanbans/`, `journals/` to verify note exists before linking `[[note-name]]`.
+Glob the canonical folders in the vault index (`10_Projects/`, `20_Areas/`, `30_Resources/`, `40_Writing/`, `50_Journal/Daily/`) to verify note exists before linking `[[note-name]]`.
 
 - Link on first mention only
 - Match by topic (e.g. "GradPass" → `[[GradPass]]`)
@@ -103,7 +103,7 @@ If journal already has content, append as:
 ### Step 8: Summary
 
 ```
-📝 journals/YYYY-MM-DD.md
+📝 50_Journal/Daily/YYYY-MM-DD.md
 Tags: #tag1 #tag2 | Tasks: N | Links: [[X]], [[Y]]
 ```
 
